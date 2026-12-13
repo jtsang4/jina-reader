@@ -10,14 +10,14 @@ RUN corepack enable
 # Prevent Puppeteer from downloading its bundled Chromium during install
 ENV PUPPETEER_SKIP_DOWNLOAD=1
 
-COPY package.json pnpm-lock.yaml .npmrc tsconfig.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc tsconfig.json ./
 RUN pnpm install --no-frozen-lockfile --ignore-scripts
 
 COPY src ./src
 
 RUN pnpm run build
 # Keep only production dependencies for the runtime image
-RUN pnpm prune --prod
+RUN pnpm prune --prod --ignore-scripts
 
 # ---------- Runtime ----------
 FROM node:22-bookworm-slim
