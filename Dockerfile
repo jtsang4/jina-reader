@@ -11,7 +11,7 @@ RUN corepack enable
 ENV PUPPETEER_SKIP_DOWNLOAD=1
 
 COPY package.json pnpm-lock.yaml .npmrc tsconfig.json ./
-RUN pnpm install --no-frozen-lockfile
+RUN pnpm install --no-frozen-lockfile --ignore-scripts
 
 COPY src ./src
 
